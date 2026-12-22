@@ -75,7 +75,6 @@ operator<<(std::ostream& os, const mpls_route_key_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
 
-
 EOS_SDK_PUBLIC std::ostream&
 operator<<(std::ostream& os, const mpls_on_primary_via_restored_t & enum_val) {
    if (enum_val==MPLS_ON_PRIMARY_VIA_RESTORED_NULL) {
@@ -89,7 +88,6 @@ operator<<(std::ostream& os, const mpls_on_primary_via_restored_t & enum_val) {
    }
    return os;
 }
-
 
 mpls_route_key_t
 mpls_route_t::key() const {
@@ -140,7 +138,6 @@ std::ostream&
 operator<<(std::ostream& os, const mpls_route_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 
 mpls_route_key_t
 mpls_route_via_t::route_key() const {
@@ -283,7 +280,6 @@ operator<<(std::ostream& os, const mpls_route_via_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
 
-
 uint64_t
 mpls_fec_id_t::id() const {
    return pimpl->id();
@@ -320,7 +316,6 @@ std::ostream&
 operator<<(std::ostream& os, const mpls_fec_id_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 }
 
 #endif // EOS_INLINE_TYPES_MPLS_ROUTE_H

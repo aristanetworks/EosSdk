@@ -6,8 +6,6 @@
 
 namespace eos {
 
-
-
 // Default constructor.
 vrf_impl_t::vrf_impl_t() :
       name_(""), state_(VRF_NULL), rd_(0) {
@@ -86,7 +84,6 @@ operator<<(std::ostream& os, const vrf_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 }
 

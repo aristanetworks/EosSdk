@@ -7,6 +7,7 @@
 #include <eos/bfd.h>
 #include <eos/hash_mix.h>
 #include <eos/panic.h>
+#include <eos/types/rcf_expression.h>
 #include <eos/utility.h>
 #include <forward_list>
 #include <map>
@@ -43,6 +44,7 @@
 %ignore eos::nexthop_group_t::backup_nexthops_is(
          std::map<uint16_t, nexthop_group_entry_t> &&);
 %ignore eos::nexthop_group_t::destination_ips_is(std::map<uint16_t, ip_addr_t> &&);
+%ignore eos::nexthop_group_t::rcf_expression_is(eos::rcf_expression_t &&);
 %ignore eos::nexthop_group_programmed_status_t(
    eos::nexthop_group_programmed_status_t &&) noexcept;
 %ignore eos::nexthop_group_programmed_status_t::operator=(
@@ -504,6 +506,16 @@ class EOS_SDK_PUBLIC nexthop_group_t {
    nexthop_group_counter_type_t counter_type() const;
    /** Setter for 'counter_type'. */
    void counter_type_is(nexthop_group_counter_type_t counter_type);
+
+   /**
+    * Getter for 'rcf_expression': Unsupported. Do not set this attribute; it is
+    * rejected when set and is never returned.
+    */
+   rcf_expression_t rcf_expression() const;
+   /** Setter for 'rcf_expression'. */
+   void rcf_expression_is(rcf_expression_t const & rcf_expression);
+   /** Moving Setter for 'rcf_expression'. */
+   void rcf_expression_is(rcf_expression_t && rcf_expression);
 
    /** Getter for 'counters_unshared': deprecated in favour of counter_type. */
    bool counters_unshared() const;

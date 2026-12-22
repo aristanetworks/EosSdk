@@ -42,7 +42,6 @@ std::ostream&
 operator<<(std::ostream& os, const subintf_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 }
 
 #endif // EOS_INLINE_TYPES_SUBINTF_H

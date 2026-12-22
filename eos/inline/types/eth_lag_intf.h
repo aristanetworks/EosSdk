@@ -22,7 +22,6 @@ operator<<(std::ostream& os, const eth_lag_intf_fallback_type_t & enum_val) {
    return os;
 }
 
-
 EOS_SDK_PUBLIC std::ostream&
 operator<<(std::ostream& os,
            const eth_lag_intf_fallback_timeout_default_t & enum_val) {
@@ -34,7 +33,6 @@ operator<<(std::ostream& os,
    return os;
 }
 
-
 EOS_SDK_PUBLIC std::ostream&
 operator<<(std::ostream& os, const eth_lag_intf_member_priority_t & enum_val) {
    if (enum_val==ETH_LAG_INTF_PORT_PRIORITY_DEFAULT) {
@@ -44,7 +42,6 @@ operator<<(std::ostream& os, const eth_lag_intf_member_priority_t & enum_val) {
    }
    return os;
 }
-
 
 EOS_SDK_PUBLIC std::ostream&
 operator<<(std::ostream& os, const eth_lag_intf_member_lacp_mode_t & enum_val) {
@@ -62,7 +59,6 @@ operator<<(std::ostream& os, const eth_lag_intf_member_lacp_mode_t & enum_val) {
    return os;
 }
 
-
 EOS_SDK_PUBLIC std::ostream&
 operator<<(std::ostream& os, const eth_lag_intf_member_lacp_timeout_t & enum_val) {
    if (enum_val==ETH_LAG_INTF_MEMBER_LACP_TIMEOUT_NULL) {
@@ -76,7 +72,6 @@ operator<<(std::ostream& os, const eth_lag_intf_member_lacp_timeout_t & enum_val
    }
    return os;
 }
-
 
 intf_id_t
 eth_lag_intf_membership_t::eth_lag_intf_id() const {
@@ -142,7 +137,6 @@ operator<<(std::ostream& os, const eth_lag_intf_membership_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
 
-
 intf_id_t
 eth_lag_intf_t::intf() const {
    return pimpl->intf();
@@ -199,7 +193,6 @@ std::ostream&
 operator<<(std::ostream& os, const eth_lag_intf_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 }
 
 #endif // EOS_INLINE_TYPES_ETH_LAG_INTF_H

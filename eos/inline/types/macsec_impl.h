@@ -6,16 +6,6 @@
 
 namespace eos {
 
-
-
-
-
-
-
-
-
-
-
 macsec_key_impl_t::macsec_key_impl_t() :
       cak_(), ckn_(), encoded_(false) {
 }
@@ -104,7 +94,6 @@ operator<<(std::ostream& os, const macsec_key_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 
 macsec_profile_impl_t::macsec_profile_impl_t() :
@@ -421,7 +410,6 @@ operator<<(std::ostream& os, const macsec_profile_impl_t& obj) {
 }
 
 
-
 macsec_intf_status_impl_t::macsec_intf_status_impl_t() :
       status_(MACSEC_NO_PROFILE), key_status_(MACSEC_NO_PROFILE),
       traffic_status_(MACSEC_TRAFFIC_BLOCKED) {
@@ -504,7 +492,6 @@ operator<<(std::ostream& os, const macsec_intf_status_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 
 macsec_intf_counters_impl_t::macsec_intf_counters_impl_t() :
@@ -615,7 +602,6 @@ operator<<(std::ostream& os, const macsec_intf_counters_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 }
 

@@ -6,18 +6,6 @@
 
 namespace eos {
 
-
-
-
-
-
-
-
-
-
-
-
-
 policy_map_key_impl_t::policy_map_key_impl_t() :
       name_(), feature_() {
 }
@@ -101,11 +89,6 @@ operator<<(std::ostream& os, const policy_map_key_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
-
-
-
-
 
 
 // Default constructor of a PBR/QOS action.
@@ -298,7 +281,6 @@ operator<<(std::ostream& os, const policy_map_action_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 
 // Default constructor of a traffic-policy action.
@@ -697,7 +679,6 @@ operator<<(std::ostream& os, const traffic_policy_action_impl_t& obj) {
 }
 
 
-
 policy_map_rule_impl_t::policy_map_rule_impl_t() :
       class_map_key_(), policy_map_rule_type_(POLICY_RULE_TYPE_CLASSMAP),
       raw_rule_(), actions_() {
@@ -867,7 +848,6 @@ operator<<(std::ostream& os, const policy_map_rule_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 
 policy_map_impl_t::policy_map_impl_t() :
@@ -1101,7 +1081,6 @@ operator<<(std::ostream& os, const policy_map_impl_t& obj) {
 }
 
 
-
 traffic_policy_rule_impl_t::traffic_policy_rule_impl_t() :
       match_rule_name_(), traffic_policy_rule_type_(), raw_rule_(), actions_() {
 }
@@ -1262,7 +1241,6 @@ operator<<(std::ostream& os, const traffic_policy_rule_impl_t& obj) {
 }
 
 
-
 traffic_policy_impl_t::traffic_policy_impl_t(std::string const & key) :
       key_(key), named_counters_(), rules_() {
 }
@@ -1408,7 +1386,6 @@ operator<<(std::ostream& os, const traffic_policy_impl_t& obj) {
 }
 
 
-
 traffic_policy_counter_data_impl_t::traffic_policy_counter_data_impl_t() :
       pktHits_(), byteHits_(), pktDrops_(), byteDrops_() {
 }
@@ -1502,7 +1479,6 @@ operator<<(std::ostream& os, const traffic_policy_counter_data_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 
 traffic_policy_counter_impl_t::traffic_policy_counter_impl_t(
@@ -1704,11 +1680,6 @@ operator<<(std::ostream& os, const traffic_policy_counter_impl_t& obj) {
 }
 
 
-
-
-
-
-
 policy_map_hw_status_key_impl_t::policy_map_hw_status_key_impl_t() :
       intf_id_(), direction_() {
 }
@@ -1790,7 +1761,6 @@ operator<<(std::ostream& os, const policy_map_hw_status_key_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 
 policy_map_hw_statuses_impl_t::policy_map_hw_statuses_impl_t() :
@@ -1918,7 +1888,6 @@ operator<<(std::ostream& os, const policy_map_hw_statuses_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 }
 

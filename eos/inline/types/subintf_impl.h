@@ -70,7 +70,6 @@ operator<<(std::ostream& os, const subintf_impl_t& obj) {
    return os;
 }
 
-
 }
 
 #include <eos/inline/types/subintf.h>

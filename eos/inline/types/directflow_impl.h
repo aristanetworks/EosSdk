@@ -6,8 +6,6 @@
 
 namespace eos {
 
-
-
 flow_match_impl_t::flow_match_impl_t() :
       match_field_set_(), input_intfs_(), eth_src_(), eth_src_mask_(), eth_dst_(),
       eth_dst_mask_(), eth_type_(), vlan_id_(), vlan_id_mask_(), cos_(), ip_src_(),
@@ -349,9 +347,6 @@ operator<<(std::ostream& os, const flow_match_impl_t& obj) {
 }
 
 
-
-
-
 flow_action_impl_t::flow_action_impl_t() :
       action_set_(), output_intfs_(), vlan_id_(), cos_(), eth_src_(), eth_dst_(),
       ip_src_(), ip_dst_() {
@@ -546,7 +541,6 @@ operator<<(std::ostream& os, const flow_action_impl_t& obj) {
 }
 
 
-
 flow_entry_impl_t::flow_entry_impl_t() :
       name_(), match_(), action_(), priority_() {
 }
@@ -625,7 +619,6 @@ operator<<(std::ostream& os, const flow_entry_impl_t& obj) {
 }
 
 
-
 flow_counters_impl_t::flow_counters_impl_t() :
       bytes_(0), packets_(0) {
 }
@@ -679,11 +672,6 @@ operator<<(std::ostream& os, const flow_counters_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
-
-
-
-
 
 }
 

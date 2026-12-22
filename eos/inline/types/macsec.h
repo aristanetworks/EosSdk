@@ -24,7 +24,6 @@ operator<<(std::ostream& os, const macsec_cipher_suite_t & enum_val) {
    return os;
 }
 
-
 EOS_SDK_PUBLIC std::ostream&
 operator<<(std::ostream& os, const macsec_intf_key_status_t & enum_val) {
    if (enum_val==MACSEC_NO_PROFILE) {
@@ -47,7 +46,6 @@ operator<<(std::ostream& os, const macsec_intf_key_status_t & enum_val) {
    return os;
 }
 
-
 EOS_SDK_PUBLIC std::ostream&
 operator<<(std::ostream& os, const macsec_intf_traffic_status_t & enum_val) {
    if (enum_val==MACSEC_TRAFFIC_PROTECTED) {
@@ -62,7 +60,6 @@ operator<<(std::ostream& os, const macsec_intf_traffic_status_t & enum_val) {
    return os;
 }
 
-
 EOS_SDK_PUBLIC std::ostream&
 operator<<(std::ostream& os, const macsec_bypass_t & enum_val) {
    if (enum_val==BYPASS_NULL) {
@@ -76,7 +73,6 @@ operator<<(std::ostream& os, const macsec_bypass_t & enum_val) {
    }
    return os;
 }
-
 
 EOS_SDK_PUBLIC std::ostream&
 operator<<(std::ostream& os, const macsec_profile_traffic_policy_t & enum_val) {
@@ -93,7 +89,6 @@ operator<<(std::ostream& os, const macsec_profile_traffic_policy_t & enum_val) {
    }
    return os;
 }
-
 
 std::string
 macsec_key_t::cak() const {
@@ -147,7 +142,6 @@ std::ostream&
 operator<<(std::ostream& os, const macsec_key_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 
 macsec_profile_name_t
 macsec_profile_t::name() const {
@@ -311,7 +305,6 @@ operator<<(std::ostream& os, const macsec_profile_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
 
-
 macsec_intf_key_status_t
 macsec_intf_status_t::key_status() const {
    return pimpl->key_status();
@@ -356,7 +349,6 @@ std::ostream&
 operator<<(std::ostream& os, const macsec_intf_status_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 
 uint64_t
 macsec_intf_counters_t::out_pkts_encrypted() const {
@@ -406,7 +398,6 @@ std::ostream&
 operator<<(std::ostream& os, const macsec_intf_counters_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 }
 
 #endif // EOS_INLINE_TYPES_MACSEC_H

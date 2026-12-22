@@ -56,7 +56,6 @@ operator<<(std::ostream& os, const flow_match_field_set_t& obj) {
 }
 
 
-
 flow_match_field_set_t
 flow_match_t::match_field_set() const {
    return pimpl->match_field_set();
@@ -250,7 +249,6 @@ operator<<(std::ostream& os, const flow_match_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
 
-
 flow_action_set_t::flow_action_set_t() :
       action_bitset_() {
 }
@@ -291,7 +289,6 @@ operator<<(std::ostream& os, const flow_action_set_t& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 
 flow_action_set_t
@@ -407,7 +404,6 @@ operator<<(std::ostream& os, const flow_action_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
 
-
 std::string
 flow_entry_t::name() const {
    return pimpl->name();
@@ -449,7 +445,6 @@ operator<<(std::ostream& os, const flow_entry_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
 
-
 uint64_t
 flow_counters_t::bytes() const {
    return pimpl->bytes();
@@ -483,7 +478,6 @@ operator<<(std::ostream& os, const flow_counters_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
 
-
 EOS_SDK_PUBLIC std::ostream&
 operator<<(std::ostream& os, const flow_status_t & enum_val) {
    if (enum_val==FLOW_STATUS_UNKNOWN) {
@@ -506,7 +500,6 @@ operator<<(std::ostream& os, const flow_status_t & enum_val) {
    return os;
 }
 
-
 EOS_SDK_PUBLIC std::ostream&
 operator<<(std::ostream& os, const flow_rejected_reason_t & enum_val) {
    if (enum_val==FLOW_REJECTED_BAD_MATCH) {
@@ -526,7 +519,6 @@ operator<<(std::ostream& os, const flow_rejected_reason_t & enum_val) {
    }
    return os;
 }
-
 }
 
 #endif // EOS_INLINE_TYPES_DIRECTFLOW_H

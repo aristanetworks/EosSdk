@@ -22,7 +22,6 @@ operator<<(std::ostream& os, const bandwidth_unit_t & enum_val) {
    return os;
 }
 
-
 float
 link_bandwidth_t::value() const {
    return pimpl->value();
@@ -68,7 +67,6 @@ operator<<(std::ostream& os, const link_bandwidth_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
 
-
 EOS_SDK_PUBLIC std::ostream&
 operator<<(std::ostream& os, const route_map_operation_type_t & enum_val) {
    if (enum_val==OPERATION_TYPE_NONE) {
@@ -82,7 +80,6 @@ operator<<(std::ostream& os, const route_map_operation_type_t & enum_val) {
    }
    return os;
 }
-
 
 route_map_operation_type_t
 route_map_link_bandwidth_t::operation() const {
@@ -137,7 +134,6 @@ std::ostream&
 operator<<(std::ostream& os, const route_map_link_bandwidth_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 
 bool
 route_map_entry_t::permit() const {
@@ -197,7 +193,6 @@ std::ostream&
 operator<<(std::ostream& os, const route_map_entry_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 
 std::map<route_map_sequence_number_t, route_map_entry_t> const &
 route_map_t::map_entry() const {
@@ -263,7 +258,6 @@ std::ostream&
 operator<<(std::ostream& os, const route_map_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 }
 
 #endif // EOS_INLINE_TYPES_ROUTE_MAP_H

@@ -9,8 +9,6 @@
 
 namespace eos {
 
-
-
 EOS_SDK_PUBLIC std::ostream&
 operator<<(std::ostream& os, const mpls_action_t & enum_val) {
    if (enum_val==MPLS_ACTION_NULL) {
@@ -29,7 +27,6 @@ operator<<(std::ostream& os, const mpls_action_t & enum_val) {
    return os;
 }
 
-
 EOS_SDK_PUBLIC std::ostream&
 operator<<(std::ostream& os, const mpls_ttl_mode_t & enum_val) {
    if (enum_val==MPLS_TTLMODE_NULL) {
@@ -43,7 +40,6 @@ operator<<(std::ostream& os, const mpls_ttl_mode_t & enum_val) {
    }
    return os;
 }
-
 
 EOS_SDK_PUBLIC std::ostream&
 operator<<(std::ostream& os, const mpls_payload_type_t & enum_val) {
@@ -62,7 +58,6 @@ operator<<(std::ostream& os, const mpls_payload_type_t & enum_val) {
    }
    return os;
 }
-
 
 mpls_label_t::mpls_label_t(uint32_t label) :
       label_(label) {
@@ -124,7 +119,6 @@ operator<<(std::ostream& os, const mpls_label_t& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 }
 

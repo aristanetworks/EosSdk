@@ -5,8 +5,6 @@
 #define EOS_INLINE_TYPES_SDK_IMPL_H
 
 namespace eos {
-
-
 }
 
 #include <eos/inline/types/sdk.h>

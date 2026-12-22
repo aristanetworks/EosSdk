@@ -5,8 +5,6 @@
 #define EOS_INLINE_TYPES_ETH_INTF_IMPL_H
 
 namespace eos {
-
-
 }
 
 #include <eos/inline/types/eth_intf.h>

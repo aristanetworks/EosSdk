@@ -24,7 +24,6 @@ operator<<(std::ostream& os, const acl_type_t & enum_val) {
    return os;
 }
 
-
 EOS_SDK_PUBLIC std::ostream&
 operator<<(std::ostream& os, const acl_direction_t & enum_val) {
    if (enum_val==ACL_DIRECTION_NULL) {
@@ -38,7 +37,6 @@ operator<<(std::ostream& os, const acl_direction_t & enum_val) {
    }
    return os;
 }
-
 
 EOS_SDK_PUBLIC std::ostream&
 operator<<(std::ostream& os, const acl_range_operator_t & enum_val) {
@@ -62,7 +60,6 @@ operator<<(std::ostream& os, const acl_range_operator_t & enum_val) {
    return os;
 }
 
-
 EOS_SDK_PUBLIC std::ostream&
 operator<<(std::ostream& os, const acl_action_t & enum_val) {
    if (enum_val==ACL_ACTION_NULL) {
@@ -77,6 +74,31 @@ operator<<(std::ostream& os, const acl_action_t & enum_val) {
    return os;
 }
 
+EOS_SDK_PUBLIC std::ostream&
+operator<<(std::ostream& os, const acl_deny_response_t & enum_val) {
+   if (enum_val==ACL_DENY_RESPONSE_NONE) {
+      os << "ACL_DENY_RESPONSE_NONE";
+   } else if (enum_val==ACL_DENY_RESPONSE_NET_UNREACHABLE) {
+      os << "ACL_DENY_RESPONSE_NET_UNREACHABLE";
+   } else if (enum_val==ACL_DENY_RESPONSE_HOST_UNREACHABLE) {
+      os << "ACL_DENY_RESPONSE_HOST_UNREACHABLE";
+   } else if (enum_val==ACL_DENY_RESPONSE_PORT_UNREACHABLE) {
+      os << "ACL_DENY_RESPONSE_PORT_UNREACHABLE";
+   } else if (enum_val==ACL_DENY_RESPONSE_PROTO_UNREACHABLE) {
+      os << "ACL_DENY_RESPONSE_PROTO_UNREACHABLE";
+   } else if (enum_val==ACL_DENY_RESPONSE_NET_PROHIBITED) {
+      os << "ACL_DENY_RESPONSE_NET_PROHIBITED";
+   } else if (enum_val==ACL_DENY_RESPONSE_HOST_PROHIBITED) {
+      os << "ACL_DENY_RESPONSE_HOST_PROHIBITED";
+   } else if (enum_val==ACL_DENY_RESPONSE_ADMIN_PROHIBITED) {
+      os << "ACL_DENY_RESPONSE_ADMIN_PROHIBITED";
+   } else if (enum_val==ACL_DENY_RESPONSE_TCP_RESET) {
+      os << "ACL_DENY_RESPONSE_TCP_RESET";
+   } else {
+      os << "Unknown value";
+   }
+   return os;
+}
 
 EOS_SDK_PUBLIC std::ostream&
 operator<<(std::ostream& os, const acl_tcp_flag_t & enum_val) {
@@ -104,7 +126,6 @@ operator<<(std::ostream& os, const acl_tcp_flag_t & enum_val) {
    return os;
 }
 
-
 EOS_SDK_PUBLIC std::ostream&
 operator<<(std::ostream& os, const acl_ip_type_t & enum_val) {
    if (enum_val==ACL_IP_TYPE_ANY) {
@@ -118,7 +139,6 @@ operator<<(std::ostream& os, const acl_ip_type_t & enum_val) {
    }
    return os;
 }
-
 
 acl_range_operator_t
 acl_ttl_spec_t::oper() const {
@@ -164,7 +184,6 @@ std::ostream&
 operator<<(std::ostream& os, const acl_ttl_spec_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 
 acl_range_operator_t
 acl_port_spec_t::oper() const {
@@ -226,23 +245,6 @@ std::ostream&
 operator<<(std::ostream& os, const acl_port_spec_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 acl_key_t::acl_key_t() :
       acl_name_(), acl_type_(ACL_TYPE_NULL) {
@@ -308,7 +310,6 @@ operator<<(std::ostream& os, const acl_key_t& obj) {
 }
 
 
-
 acl_action_t
 acl_rule_base_t::action() const {
    return pimpl->action();
@@ -349,7 +350,6 @@ std::ostream&
 operator<<(std::ostream& os, const acl_rule_base_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 
 vlan_id_t
 acl_rule_ip_t::vlan() const {
@@ -519,6 +519,14 @@ void
 acl_rule_ip_t::match_ip_priority_is(bool match_ip_priority) {
    pimpl->match_ip_priority_is(match_ip_priority);
 }
+acl_deny_response_t
+acl_rule_ip_t::deny_response() const {
+   return pimpl->deny_response();
+}
+void
+acl_rule_ip_t::deny_response_is(acl_deny_response_t deny_response) {
+   pimpl->deny_response_is(deny_response);
+}
 bool
 acl_rule_ip_t::operator==(acl_rule_ip_t const & other) const {
    return pimpl->operator==(*other.pimpl);
@@ -547,7 +555,6 @@ std::ostream&
 operator<<(std::ostream& os, const acl_rule_ip_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 
 vlan_id_t
 acl_rule_eth_t::vlan() const {
@@ -645,7 +652,6 @@ std::ostream&
 operator<<(std::ostream& os, const acl_rule_eth_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 }
 
 #endif // EOS_INLINE_TYPES_ACL_H

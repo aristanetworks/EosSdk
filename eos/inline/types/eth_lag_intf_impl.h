@@ -6,16 +6,6 @@
 
 namespace eos {
 
-
-
-
-
-
-
-
-
-
-
 // Default constructor.
 eth_lag_intf_membership_impl_t::eth_lag_intf_membership_impl_t() :
       eth_lag_intf_id_(intf_id_t()), active_(false), reason_(""), member_time_(0),
@@ -136,7 +126,6 @@ operator<<(std::ostream& os, const eth_lag_intf_membership_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 
 // Default constructor.
@@ -265,7 +254,6 @@ operator<<(std::ostream& os, const eth_lag_intf_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 }
 

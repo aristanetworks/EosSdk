@@ -73,7 +73,6 @@ operator<<(std::ostream& os, const eapi_response_impl_t& obj) {
    return os;
 }
 
-
 }
 
 #include <eos/inline/types/eapi.h>

@@ -6,18 +6,6 @@
 
 namespace eos {
 
-
-
-
-
-
-
-
-
-
-
-
-
 // Default constructor.
 acl_ttl_spec_impl_t::acl_ttl_spec_impl_t() :
       oper_(ACL_RANGE_ANY), ttl_(0) {
@@ -99,7 +87,6 @@ operator<<(std::ostream& os, const acl_ttl_spec_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 
 acl_port_spec_impl_t::acl_port_spec_impl_t() :
@@ -221,19 +208,16 @@ operator<<(std::ostream& os, const acl_port_spec_impl_t& obj) {
 }
 
 
-
 acl_port_spec_t
 get_acl_port_spec_eq(uint16_t port) {
    std::list<uint16_t> l = { port };
    return acl_port_spec_t( ACL_RANGE_EQ, l );
 }
 
-
 acl_port_spec_t
 get_acl_port_spec_eq(std::list<uint16_t> const & ports) {
    return acl_port_spec_t( ACL_RANGE_EQ, ports );
 }
-
 
 acl_port_spec_t
 get_acl_port_spec_neq(uint16_t port) {
@@ -241,12 +225,10 @@ get_acl_port_spec_neq(uint16_t port) {
    return acl_port_spec_t( ACL_RANGE_NEQ, l );
 }
 
-
 acl_port_spec_t
 get_acl_port_spec_neq(std::list<uint16_t> const & ports) {
    return acl_port_spec_t( ACL_RANGE_NEQ, ports );
 }
-
 
 acl_port_spec_t
 get_acl_port_spec_between(uint16_t low, uint16_t high) {
@@ -254,13 +236,11 @@ get_acl_port_spec_between(uint16_t low, uint16_t high) {
    return acl_port_spec_t( ACL_RANGE_BETWEEN, l );
 }
 
-
 acl_port_spec_t
 get_acl_port_spec_gt(uint16_t port) {
    std::list<uint16_t> l = { port };
    return acl_port_spec_t( ACL_RANGE_GT, l );
 }
-
 
 acl_port_spec_t
 get_acl_port_spec_lt(uint16_t port) {
@@ -268,14 +248,10 @@ get_acl_port_spec_lt(uint16_t port) {
    return acl_port_spec_t( ACL_RANGE_LT, l );
 }
 
-
 acl_port_spec_t
 get_acl_port_spec_any() {
    return acl_port_spec_t();
 }
-
-
-
 
 acl_rule_base_impl_t::acl_rule_base_impl_t() :
       action_(ACL_PERMIT), log_(false), tracked_(false) {
@@ -343,7 +319,6 @@ operator<<(std::ostream& os, const acl_rule_base_impl_t& obj) {
 }
 
 
-
 // Constructor for concrete rule ip type passed to acl_add_rule() variants.
 acl_rule_ip_impl_t::acl_rule_ip_impl_t() :
       vlan_(), vlan_mask_(0xFFF), inner_vlan_(), inner_vlan_mask_(0xFFF),
@@ -351,7 +326,8 @@ acl_rule_ip_impl_t::acl_rule_ip_impl_t() :
       destination_port_(), nexthop_group_(), tcp_flags_(),
       ip_type_(ACL_IP_TYPE_ANY), established_(), icmp_type_(ALL_ICMP),
       icmp_code_(ALL_ICMP), priority_value_(), priority_mask_(),
-      match_fragments_(), match_ip_priority_() {
+      match_fragments_(), match_ip_priority_(),
+      deny_response_(ACL_DENY_RESPONSE_NONE) {
 }
 
 vlan_id_t
@@ -564,6 +540,16 @@ acl_rule_ip_impl_t::match_ip_priority_is(bool match_ip_priority) {
    match_ip_priority_ = match_ip_priority;
 }
 
+acl_deny_response_t
+acl_rule_ip_impl_t::deny_response() const {
+   return deny_response_;
+}
+
+void
+acl_rule_ip_impl_t::deny_response_is(acl_deny_response_t deny_response) {
+   deny_response_ = deny_response;
+}
+
 bool
 acl_rule_ip_impl_t::operator==(acl_rule_ip_impl_t const & other) const {
    return vlan_ == other.vlan_ &&
@@ -585,7 +571,8 @@ acl_rule_ip_impl_t::operator==(acl_rule_ip_impl_t const & other) const {
           priority_value_ == other.priority_value_ &&
           priority_mask_ == other.priority_mask_ &&
           match_fragments_ == other.match_fragments_ &&
-          match_ip_priority_ == other.match_ip_priority_;
+          match_ip_priority_ == other.match_ip_priority_ &&
+          deny_response_ == other.deny_response_;
 }
 
 bool
@@ -635,6 +622,8 @@ acl_rule_ip_impl_t::operator<(acl_rule_ip_impl_t const & other) const {
       return match_fragments_ < other.match_fragments_;
    } else if(match_ip_priority_ != other.match_ip_priority_) {
       return match_ip_priority_ < other.match_ip_priority_;
+   } else if(deny_response_ != other.deny_response_) {
+      return deny_response_ < other.deny_response_;
    }
    return false;
 }
@@ -668,6 +657,7 @@ acl_rule_ip_impl_t::mix_me(hash_mix & h) const {
    h.mix(priority_mask_); // uint8_t
    h.mix(match_fragments_); // bool
    h.mix(match_ip_priority_); // bool
+   h.mix(deny_response_); // acl_deny_response_t
 }
 
 std::string
@@ -694,6 +684,7 @@ acl_rule_ip_impl_t::to_string() const {
    ss << ", priority_mask=" << priority_mask_;
    ss << ", match_fragments=" << match_fragments_;
    ss << ", match_ip_priority=" << match_ip_priority_;
+   ss << ", deny_response=" << deny_response_;
    ss << ")";
    return ss.str();
 }
@@ -703,7 +694,6 @@ operator<<(std::ostream& os, const acl_rule_ip_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 
 acl_rule_eth_impl_t::acl_rule_eth_impl_t() :
@@ -862,7 +852,6 @@ operator<<(std::ostream& os, const acl_rule_eth_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 }
 

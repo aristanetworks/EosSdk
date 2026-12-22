@@ -76,7 +76,6 @@ operator<<(std::ostream& os, const mpls_vrf_label_impl_t& obj) {
    return os;
 }
 
-
 }
 
 #include <eos/inline/types/mpls_vrf_label.h>

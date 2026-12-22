@@ -16,7 +16,6 @@ EOS_SDK_PRIVATE uint32_t modbit(uint32_t value, uint32_t bit, bool enabled) {
 }
     
 
-
 // TLV Type, default constructor.
 lldp_tlv_type_impl_t::lldp_tlv_type_impl_t() :
       organization_(0), subtype_(0) {
@@ -97,9 +96,6 @@ operator<<(std::ostream& os, const lldp_tlv_type_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
-
-
 
 
 lldp_std_tlv_type_impl_t::lldp_std_tlv_type_impl_t() :
@@ -234,9 +230,6 @@ operator<<(std::ostream& os, const lldp_std_tlv_type_impl_t& obj) {
 }
 
 
-
-
-
 lldp_syscap_impl_t::lldp_syscap_impl_t() :
       bitset_(LLDP_SYSCAP_OTHER) {
 }
@@ -312,7 +305,6 @@ operator<<(std::ostream& os, const lldp_syscap_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 
 lldp_management_address_impl_t::lldp_management_address_impl_t() :
@@ -396,7 +388,6 @@ operator<<(std::ostream& os, const lldp_management_address_impl_t& obj) {
 }
 
 
-
 lldp_lacp_impl_t::lldp_lacp_impl_t() :
       capable_(), enabled_(), id_(), valid_(false) {
 }
@@ -467,7 +458,6 @@ operator<<(std::ostream& os, const lldp_lacp_impl_t& obj) {
 }
 
 
-
 lldp_phy_impl_t::lldp_phy_impl_t() :
       autonegSupported_(), autonegEnabled_(), autonegCapabilitiesBm_(),
       valid_(false) {
@@ -532,11 +522,6 @@ operator<<(std::ostream& os, const lldp_phy_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
-
-
-
-
 
 
 lldp_chassis_id_impl_t::lldp_chassis_id_impl_t() :
@@ -665,9 +650,6 @@ operator<<(std::ostream& os, const lldp_chassis_id_impl_t& obj) {
 }
 
 
-
-
-
 lldp_intf_id_impl_t::lldp_intf_id_impl_t() :
       encoding_(LLDP_INTF_NULL), value_() {
 }
@@ -793,7 +775,6 @@ operator<<(std::ostream& os, const lldp_intf_id_impl_t& obj) {
 }
 
 
-
 // remote system, default constructor.
 lldp_remote_system_impl_t::lldp_remote_system_impl_t() :
       chassis_(lldp_chassis_id_t()), port_(lldp_intf_id_t()) {
@@ -887,7 +868,6 @@ operator<<(std::ostream& os, const lldp_remote_system_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 
 // remote system, default constructor.
@@ -986,7 +966,6 @@ operator<<(std::ostream& os, const lldp_neighbor_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 }
 

@@ -20,7 +20,6 @@ operator<<(std::ostream& os, const af_t & enum_val) {
    return os;
 }
 
-
 // default constructor produces has AF_NULL, making it invalid to pass to many
 // higher level constructors.
 ip_addr_t::ip_addr_t() :
@@ -145,7 +144,6 @@ operator<<(std::ostream& os, const ip_addr_t& obj) {
 }
 
 
-
 ip_prefix_t::ip_prefix_t() :
       prefix_length_() {
 
@@ -250,7 +248,6 @@ operator<<(std::ostream& os, const ip_prefix_t& obj) {
 }
 
 
-
 ip_addr_t
 ip_addr_mask_t::addr() const {
    return pimpl->addr();
@@ -297,7 +294,6 @@ operator<<(std::ostream& os, const ip_addr_mask_t& obj) {
 }
 
 
-
 address_overlap_error::~address_overlap_error() noexcept {
 
 }
@@ -338,7 +334,6 @@ operator<<(std::ostream& os, const address_overlap_error& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 }
 

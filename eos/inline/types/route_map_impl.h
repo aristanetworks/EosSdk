@@ -6,8 +6,6 @@
 
 namespace eos {
 
-
-
 link_bandwidth_impl_t::link_bandwidth_impl_t(float value,
                                                     bandwidth_unit_t unit) :
       value_(value), unit_(unit) {
@@ -90,9 +88,6 @@ operator<<(std::ostream& os, const link_bandwidth_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
-
-
 
 
 route_map_link_bandwidth_impl_t::route_map_link_bandwidth_impl_t() :
@@ -189,7 +184,6 @@ operator<<(std::ostream& os, const route_map_link_bandwidth_impl_t& obj) {
 }
 
 
-
 route_map_entry_impl_t::route_map_entry_impl_t() :
       permit_(true), continue_sequence_(), link_bandwidth_() {
 }
@@ -283,7 +277,6 @@ operator<<(std::ostream& os, const route_map_entry_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 
 route_map_impl_t::route_map_impl_t() :
@@ -389,7 +382,6 @@ operator<<(std::ostream& os, const route_map_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 }
 

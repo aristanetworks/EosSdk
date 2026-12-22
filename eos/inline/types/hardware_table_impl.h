@@ -100,7 +100,6 @@ operator<<(std::ostream& os, const hardware_table_key_impl_t& obj) {
 }
 
 
-
 hardware_table_high_watermark_impl_t::hardware_table_high_watermark_impl_t() :
       max_entries_(0), timestamp_(0) {
 }
@@ -172,7 +171,6 @@ operator<<(std::ostream& os, const hardware_table_high_watermark_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 
 hardware_table_usage_impl_t::hardware_table_usage_impl_t() :
@@ -259,7 +257,6 @@ operator<<(std::ostream& os, const hardware_table_usage_impl_t& obj) {
 }
 
 
-
 hardware_table_entry_impl_t::hardware_table_entry_impl_t() :
       usage_(hardware_table_usage_t()), max_entries_(0),
       high_watermark_(hardware_table_high_watermark_t()) {
@@ -343,7 +340,6 @@ operator<<(std::ostream& os, const hardware_table_entry_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 }
 

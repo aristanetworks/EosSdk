@@ -6,12 +6,6 @@
 
 namespace eos {
 
-
-
-
-
-
-
 nexthop_group_mpls_action_impl_t::nexthop_group_mpls_action_impl_t() :
       action_type_(), label_stack_() {
 }
@@ -139,7 +133,6 @@ operator<<(std::ostream& os, const nexthop_group_mpls_action_impl_t& obj) {
 }
 
 
-
 nexthop_group_entry_counter_impl_t::nexthop_group_entry_counter_impl_t() :
       packets_(0), bytes_(0), valid_(false) {
 }
@@ -221,7 +214,6 @@ operator<<(std::ostream& os, const nexthop_group_entry_counter_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 
 nexthop_group_entry_impl_t::nexthop_group_entry_impl_t() :
@@ -433,13 +425,12 @@ operator<<(std::ostream& os, const nexthop_group_entry_impl_t& obj) {
 }
 
 
-
 nexthop_group_impl_t::nexthop_group_impl_t() :
       name_(), type_(), gre_key_type_(NEXTHOP_GROUP_GRE_KEY_NULL), ttl_(64),
       source_ip_(), source_intf_(), autosize_(false), nexthops_(),
       backup_nexthops_(), destination_ips_(), hierarchical_fecs_enabled_(false),
       counters_persistent_(), version_id_(), per_entry_backups_(false),
-      counter_type_(NEXTHOP_GROUP_ENTRY_COUNTERS_SHARED) {
+      counter_type_(NEXTHOP_GROUP_ENTRY_COUNTERS_SHARED), rcf_expression_() {
 }
 
 nexthop_group_impl_t::nexthop_group_impl_t(std::string name,
@@ -448,7 +439,7 @@ nexthop_group_impl_t::nexthop_group_impl_t(std::string name,
       ttl_(64), source_ip_(), source_intf_(), autosize_(false), nexthops_(),
       backup_nexthops_(), destination_ips_(), hierarchical_fecs_enabled_(false),
       counters_persistent_(), version_id_(), per_entry_backups_(false),
-      counter_type_(NEXTHOP_GROUP_ENTRY_COUNTERS_SHARED) {
+      counter_type_(NEXTHOP_GROUP_ENTRY_COUNTERS_SHARED), rcf_expression_() {
 }
 
 nexthop_group_impl_t::nexthop_group_impl_t(
@@ -458,7 +449,7 @@ nexthop_group_impl_t::nexthop_group_impl_t(
       source_ip_(), source_intf_(), autosize_(false), nexthops_(),
       backup_nexthops_(), destination_ips_(), hierarchical_fecs_enabled_(false),
       counters_persistent_(), version_id_(), per_entry_backups_(false),
-      counter_type_(NEXTHOP_GROUP_ENTRY_COUNTERS_SHARED) {
+      counter_type_(NEXTHOP_GROUP_ENTRY_COUNTERS_SHARED), rcf_expression_() {
 }
 
 nexthop_group_impl_t::nexthop_group_impl_t(std::string name,
@@ -467,7 +458,7 @@ nexthop_group_impl_t::nexthop_group_impl_t(std::string name,
       source_intf_(), autosize_(), nexthops_(), backup_nexthops_(),
       destination_ips_(), hierarchical_fecs_enabled_(false),
       counters_persistent_(), version_id_(), per_entry_backups_(false),
-      counter_type_(NEXTHOP_GROUP_ENTRY_COUNTERS_SHARED) {
+      counter_type_(NEXTHOP_GROUP_ENTRY_COUNTERS_SHARED), rcf_expression_() {
 }
 
 nexthop_group_impl_t::nexthop_group_impl_t(
@@ -477,7 +468,7 @@ nexthop_group_impl_t::nexthop_group_impl_t(
       source_intf_(), autosize_(), nexthops_(nexthops), backup_nexthops_(),
       destination_ips_(), hierarchical_fecs_enabled_(false),
       counters_persistent_(), version_id_(), per_entry_backups_(false),
-      counter_type_(NEXTHOP_GROUP_ENTRY_COUNTERS_SHARED) {
+      counter_type_(NEXTHOP_GROUP_ENTRY_COUNTERS_SHARED), rcf_expression_() {
 }
 
 std::string
@@ -730,6 +721,21 @@ nexthop_group_impl_t::counter_type_is(nexthop_group_counter_type_t counter_type)
    counter_type_ = counter_type;
 }
 
+rcf_expression_t
+nexthop_group_impl_t::rcf_expression() const {
+   return rcf_expression_;
+}
+
+void
+nexthop_group_impl_t::rcf_expression_is(rcf_expression_t const & rcf_expression) {
+   rcf_expression_ = rcf_expression;
+}
+
+void
+nexthop_group_impl_t::rcf_expression_is(rcf_expression_t && rcf_expression) {
+   rcf_expression_ = std::move(rcf_expression);
+}
+
 bool
 nexthop_group_impl_t::counters_unshared() const {
    return counter_type() == NEXTHOP_GROUP_ENTRY_COUNTERS_UNSHARED;
@@ -757,7 +763,8 @@ nexthop_group_impl_t::operator==(nexthop_group_impl_t const & other) const {
           counters_persistent_ == other.counters_persistent_ &&
           version_id_ == other.version_id_ &&
           per_entry_backups_ == other.per_entry_backups_ &&
-          counter_type_ == other.counter_type_;
+          counter_type_ == other.counter_type_ &&
+          rcf_expression_ == other.rcf_expression_;
 }
 
 bool
@@ -797,6 +804,8 @@ nexthop_group_impl_t::operator<(nexthop_group_impl_t const & other) const {
       return per_entry_backups_ < other.per_entry_backups_;
    } else if(counter_type_ != other.counter_type_) {
       return counter_type_ < other.counter_type_;
+   } else if(rcf_expression_ != other.rcf_expression_) {
+      return rcf_expression_ < other.rcf_expression_;
    }
    return false;
 }
@@ -837,6 +846,7 @@ nexthop_group_impl_t::mix_me(hash_mix & h) const {
    h.mix(version_id_); // uint16_t
    h.mix(per_entry_backups_); // bool
    h.mix(counter_type_); // nexthop_group_counter_type_t
+   h.mix(rcf_expression_); // rcf_expression_t
 }
 
 std::string
@@ -891,6 +901,7 @@ nexthop_group_impl_t::to_string() const {
    ss << ", version_id=" << version_id_;
    ss << ", per_entry_backups=" << per_entry_backups_;
    ss << ", counter_type=" << counter_type_;
+   ss << ", rcf_expression=" << rcf_expression_;
    ss << ")";
    return ss.str();
 }
@@ -900,11 +911,6 @@ operator<<(std::ostream& os, const nexthop_group_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
-
-
-
-
 
 
 nexthop_group_programmed_status_impl_t::nexthop_group_programmed_status_impl_t()
@@ -981,7 +987,6 @@ operator<<(std::ostream& os, const nexthop_group_programmed_status_impl_t& obj) 
    os << obj.to_string();
    return os;
 }
-
 
 }
 

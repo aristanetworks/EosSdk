@@ -47,7 +47,6 @@ operator<<(std::ostream& os, const hardware_table_key_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
 
-
 uint32_t
 hardware_table_high_watermark_t::max_entries() const {
    return pimpl->max_entries();
@@ -87,7 +86,6 @@ std::ostream&
 operator<<(std::ostream& os, const hardware_table_high_watermark_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 
 uint32_t
 hardware_table_usage_t::used_entries() const {
@@ -130,7 +128,6 @@ operator<<(std::ostream& os, const hardware_table_usage_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
 
-
 hardware_table_usage_t
 hardware_table_entry_t::usage() const {
    return pimpl->usage();
@@ -171,7 +168,6 @@ std::ostream&
 operator<<(std::ostream& os, const hardware_table_entry_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 }
 
 #endif // EOS_INLINE_TYPES_HARDWARE_TABLE_H

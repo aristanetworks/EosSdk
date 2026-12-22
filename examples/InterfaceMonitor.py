@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/arista-python
 # Copyright (c) 2016 Arista Networks, Inc.  All rights reserved.
 # Arista Networks, Inc. Confidential and Proprietary.
 

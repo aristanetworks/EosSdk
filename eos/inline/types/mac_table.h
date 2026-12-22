@@ -90,7 +90,6 @@ operator<<(std::ostream& os, const mac_entry_type_t & enum_val) {
    return os;
 }
 
-
 vlan_id_t
 mac_key_t::vlan_id() const {
    return pimpl->vlan_id();
@@ -131,7 +130,6 @@ std::ostream&
 operator<<(std::ostream& os, const mac_key_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 
 mac_key_t
 mac_entry_t::mac_key() const {
@@ -213,7 +211,6 @@ std::ostream&
 operator<<(std::ostream& os, const mac_entry_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 }
 
 #endif // EOS_INLINE_TYPES_MAC_TABLE_H

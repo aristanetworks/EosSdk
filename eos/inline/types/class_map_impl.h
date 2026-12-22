@@ -58,7 +58,6 @@ operator<<(std::ostream& os, const class_map_rule_impl_t& obj) {
 }
 
 
-
 // Default constructor.
 class_map_impl_t::class_map_impl_t() :
       key_(), rules_() {
@@ -167,7 +166,6 @@ operator<<(std::ostream& os, const class_map_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 }
 

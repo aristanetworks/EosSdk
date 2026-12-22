@@ -6,12 +6,6 @@
 
 namespace eos {
 
-
-
-
-
-
-
 // Default constructor.
 intf_counters_impl_t::intf_counters_impl_t() :
       out_ucast_pkts_(0), out_multicast_pkts_(0), out_broadcast_pkts_(0),
@@ -180,7 +174,6 @@ operator<<(std::ostream& os, const intf_counters_impl_t& obj) {
 }
 
 
-
 // Default constructor.
 intf_traffic_rates_impl_t::intf_traffic_rates_impl_t() :
       out_pkts_rate_(0), in_pkts_rate_(0), out_bits_rate_(0), in_bits_rate_(0),
@@ -272,11 +265,6 @@ operator<<(std::ostream& os, const intf_traffic_rates_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
-
-
-
-
 
 }
 

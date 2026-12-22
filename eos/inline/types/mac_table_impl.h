@@ -6,8 +6,6 @@
 
 namespace eos {
 
-
-
 mac_key_impl_t::mac_key_impl_t() :
       vlan_id_(), eth_addr_() {
 }
@@ -81,7 +79,6 @@ operator<<(std::ostream& os, const mac_key_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 
 mac_entry_impl_t::mac_entry_impl_t() :
@@ -233,7 +230,6 @@ operator<<(std::ostream& os, const mac_entry_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 }
 

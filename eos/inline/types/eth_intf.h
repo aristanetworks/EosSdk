@@ -25,7 +25,6 @@ operator<<(std::ostream& os, const switchport_mode_t & enum_val) {
    }
    return os;
 }
-
 }
 
 #endif // EOS_INLINE_TYPES_ETH_INTF_H

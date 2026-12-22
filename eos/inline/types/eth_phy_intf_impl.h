@@ -6,8 +6,6 @@
 
 namespace eos {
 
-
-
 // Default constructor.
 eth_phy_intf_counters_impl_t::eth_phy_intf_counters_impl_t() :
       single_collision_frames_(0), multiple_collision_frames_(0), fcs_errors_(0),
@@ -233,7 +231,6 @@ operator<<(std::ostream& os, const eth_phy_intf_counters_impl_t& obj) {
 }
 
 
-
 // Default constructor.
 eth_phy_intf_bin_counters_impl_t::eth_phy_intf_bin_counters_impl_t() :
       in_64_octet_frames_(0), in_65_to_127_octet_frames_(0),
@@ -419,7 +416,6 @@ operator<<(std::ostream& os, const eth_phy_intf_bin_counters_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 }
 

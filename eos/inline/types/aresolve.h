@@ -65,7 +65,6 @@ operator<<(std::ostream& os, const aresolve_record_base& obj) {
 }
 
 
-
 std::list<ip_addr_t> const &
 aresolve_record_host::addr_v4() const {
    return addr_v4_;
@@ -132,7 +131,6 @@ operator<<(std::ostream& os, const aresolve_record_host& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 }
 

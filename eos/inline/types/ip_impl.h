@@ -6,12 +6,6 @@
 
 namespace eos {
 
-
-
-
-
-
-
 ip_addr_mask_impl_t::ip_addr_mask_impl_t() :
       addr_(ip_addr_t()), mask_length_() {
 }
@@ -114,9 +108,6 @@ operator<<(std::ostream& os, const ip_addr_mask_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
-
-
 
 }
 

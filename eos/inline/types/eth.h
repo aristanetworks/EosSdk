@@ -6,8 +6,6 @@
 
 namespace eos {
 
-
-
 eth_addr_t::eth_addr_t() :
       bytes_{} {
 }
@@ -78,9 +76,6 @@ operator<<(std::ostream& os, const eth_addr_t& obj) {
 }
 
 
-
-
-
 invalid_vlan_error::invalid_vlan_error(vlan_id_t vlan) noexcept :
       error("0 and 4095 are reserved VLAN IDs"), vlan_(vlan) {
 
@@ -130,7 +125,6 @@ operator<<(std::ostream& os, const invalid_vlan_error& obj) {
 
 
 
-
 internal_vlan_error::~internal_vlan_error() noexcept {
 
 }
@@ -171,7 +165,6 @@ operator<<(std::ostream& os, const internal_vlan_error& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 }
 

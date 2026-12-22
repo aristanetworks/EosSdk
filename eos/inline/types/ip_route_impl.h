@@ -6,8 +6,6 @@
 
 namespace eos {
 
-
-
 ip_route_key_impl_t::ip_route_key_impl_t() :
       prefix_(), preference_(1) {
 }
@@ -90,7 +88,6 @@ operator<<(std::ostream& os, const ip_route_key_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 
 ip_route_impl_t::ip_route_impl_t() :
@@ -201,7 +198,6 @@ operator<<(std::ostream& os, const ip_route_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 
 ip_route_via_impl_t::ip_route_via_impl_t() :
@@ -438,7 +434,6 @@ operator<<(std::ostream& os, const ip_route_via_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 }
 

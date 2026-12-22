@@ -70,7 +70,6 @@ std::ostream&
 operator<<(std::ostream& os, const nexthop_group_tunnel_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 }
 
 #endif // EOS_INLINE_TYPES_NEXTHOP_GROUP_TUNNEL_H

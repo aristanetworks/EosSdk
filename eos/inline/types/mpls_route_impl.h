@@ -151,9 +151,6 @@ operator<<(std::ostream& os, const mpls_route_key_impl_t& obj) {
 }
 
 
-
-
-
 mpls_route_impl_t::mpls_route_impl_t() :
       key_(), version_id_(),
       on_primary_via_restored_(MPLS_ON_PRIMARY_VIA_RESTORED_REVERT_TO_PRIMARY) {
@@ -244,7 +241,6 @@ operator<<(std::ostream& os, const mpls_route_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 
 mpls_route_via_impl_t::mpls_route_via_impl_t() :
@@ -503,7 +499,6 @@ operator<<(std::ostream& os, const mpls_route_via_impl_t& obj) {
 }
 
 
-
 mpls_fec_id_impl_t::mpls_fec_id_impl_t() :
       id_(0) {
 }
@@ -566,7 +561,6 @@ operator<<(std::ostream& os, const mpls_fec_id_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 }
 

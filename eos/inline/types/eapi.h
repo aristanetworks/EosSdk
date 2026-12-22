@@ -34,7 +34,6 @@ std::ostream&
 operator<<(std::ostream& os, const eapi_response_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 }
 
 #endif // EOS_INLINE_TYPES_EAPI_H

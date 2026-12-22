@@ -20,7 +20,6 @@ operator<<(std::ostream& os, const oper_status_t & enum_val) {
    return os;
 }
 
-
 EOS_SDK_PUBLIC std::ostream&
 operator<<(std::ostream& os, const intf_type_t & enum_val) {
    if (enum_val==INTF_TYPE_NULL) {
@@ -48,7 +47,6 @@ operator<<(std::ostream& os, const intf_type_t & enum_val) {
    }
    return os;
 }
-
 
 intf_id_t::intf_id_t(uint64_t id) {
    intfId_ = id;
@@ -89,7 +87,6 @@ operator<<(std::ostream& os, const intf_id_t& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 
 uint64_t
@@ -169,7 +166,6 @@ operator<<(std::ostream& os, const intf_counters_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
 
-
 double
 intf_traffic_rates_t::out_pkts_rate() const {
    return pimpl->out_pkts_rate();
@@ -214,7 +210,6 @@ std::ostream&
 operator<<(std::ostream& os, const intf_traffic_rates_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 
 no_such_interface_error::no_such_interface_error(intf_id_t intf) noexcept :
       error(std::string("No such interface: ") + intf.to_string()), intf_(intf) {
@@ -270,7 +265,6 @@ operator<<(std::ostream& os, const no_such_interface_error& obj) {
 }
 
 
-
 not_switchport_eligible_error::not_switchport_eligible_error(intf_id_t intf)
        noexcept :
       
@@ -321,7 +315,6 @@ operator<<(std::ostream& os, const not_switchport_eligible_error& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 }
 

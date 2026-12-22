@@ -251,11 +251,19 @@ class EOS_SDK_PUBLIC acl_rule_ip_impl_t {
 
    /**
     * Getter for 'match_ip_priority': IPv4: enable for priority_{value,mask} to be
-    * effective; IPv6: dont care (not needed for match to happen).
+    * effective; IPv6: do not care (not needed for match to happen).
     */
    bool match_ip_priority() const;
    /** Setter for 'match_ip_priority'. */
    void match_ip_priority_is(bool match_ip_priority);
+
+   /**
+    * Getter for 'deny_response': ICMP error type or TCP reset behavior used with
+    * an ACL_DENY action.
+    */
+   acl_deny_response_t deny_response() const;
+   /** Setter for 'deny_response'. */
+   void deny_response_is(acl_deny_response_t deny_response);
 
    bool operator==(acl_rule_ip_impl_t const & other) const;
    bool operator!=(acl_rule_ip_impl_t const & other) const;
@@ -293,6 +301,7 @@ class EOS_SDK_PUBLIC acl_rule_ip_impl_t {
    uint8_t priority_mask_;
    bool match_fragments_;
    bool match_ip_priority_;
+   acl_deny_response_t deny_response_;
 };
 
 /** An Ethernet ACL, which can be applied to Ethernet, Vlan, and MLAG interfaces. */

@@ -10,15 +10,6 @@
 namespace eos {
 
 EOS_SDK_PRIVATE invalid_range_error invalid_mpls_label(uint32_t label);
-
-
-
-
-
-
-
-
-
 }
 
 #include <eos/inline/types/mpls.h>

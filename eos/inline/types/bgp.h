@@ -59,7 +59,6 @@ operator<<(std::ostream& os, const bgp_peer_key_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
 
-
 EOS_SDK_PUBLIC std::ostream&
 operator<<(std::ostream& os, const bgp_peer_state_t & enum_val) {
    if (enum_val==PEER_UNKNOWN) {
@@ -81,7 +80,6 @@ operator<<(std::ostream& os, const bgp_peer_state_t & enum_val) {
    }
    return os;
 }
-
 }
 
 #endif // EOS_INLINE_TYPES_BGP_H

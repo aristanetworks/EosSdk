@@ -89,6 +89,29 @@ enum acl_action_t {
 EOS_SDK_PUBLIC std::ostream& operator<<(std::ostream& os,
                                         const acl_action_t & enum_val);
 
+/**
+ * ICMP error or TCP reset behavior used with an IP ACL deny rule.
+ * Only applies to IPv4 and IPv6 ACL rules when the action is ACL_DENY. The default
+ * is ACL_DENY_RESPONSE_NONE.
+ */
+enum acl_deny_response_t {
+   ACL_DENY_RESPONSE_NONE,
+   ACL_DENY_RESPONSE_NET_UNREACHABLE,
+   ACL_DENY_RESPONSE_HOST_UNREACHABLE,
+   ACL_DENY_RESPONSE_PORT_UNREACHABLE,
+   ACL_DENY_RESPONSE_PROTO_UNREACHABLE,
+   ACL_DENY_RESPONSE_NET_PROHIBITED,
+   ACL_DENY_RESPONSE_HOST_PROHIBITED,
+   ACL_DENY_RESPONSE_ADMIN_PROHIBITED,
+   ACL_DENY_RESPONSE_TCP_RESET,
+};
+/**
+ * Appends a string representation of enum acl_deny_response_t value to the
+ * ostream.
+ */
+EOS_SDK_PUBLIC std::ostream& operator<<(std::ostream& os,
+                                        const acl_deny_response_t & enum_val);
+
 /** TCP flags used in IP rules to specify which TCP flags to match. */
 enum acl_tcp_flag_t {
    ACL_TCP_NULL,
@@ -468,11 +491,19 @@ class EOS_SDK_PUBLIC acl_rule_ip_t : public acl_rule_base_t {
 
    /**
     * Getter for 'match_ip_priority': IPv4: enable for priority_{value,mask} to be
-    * effective; IPv6: dont care (not needed for match to happen).
+    * effective; IPv6: do not care (not needed for match to happen).
     */
    bool match_ip_priority() const;
    /** Setter for 'match_ip_priority'. */
    void match_ip_priority_is(bool match_ip_priority);
+
+   /**
+    * Getter for 'deny_response': ICMP error type or TCP reset behavior used with
+    * an ACL_DENY action.
+    */
+   acl_deny_response_t deny_response() const;
+   /** Setter for 'deny_response'. */
+   void deny_response_is(acl_deny_response_t deny_response);
 
    bool operator==(acl_rule_ip_t const & other) const;
    bool operator!=(acl_rule_ip_t const & other) const;

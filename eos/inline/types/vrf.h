@@ -22,7 +22,6 @@ operator<<(std::ostream& os, const vrf_state_t & enum_val) {
    return os;
 }
 
-
 std::string
 vrf_t::name() const {
    return pimpl->name();
@@ -63,7 +62,6 @@ std::ostream&
 operator<<(std::ostream& os, const vrf_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 }
 
 #endif // EOS_INLINE_TYPES_VRF_H

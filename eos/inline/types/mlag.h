@@ -23,7 +23,6 @@ operator<<(std::ostream& os, const mlag_state_t & enum_val) {
    }
    return os;
 }
-
 }
 
 #endif // EOS_INLINE_TYPES_MLAG_H

@@ -6,8 +6,6 @@
 
 namespace eos {
 
-
-
 // Default constructor.
 neighbor_key_impl_t::neighbor_key_impl_t() :
       vrf_name_("default"), ip_addr_(), intf_id_() {
@@ -98,7 +96,6 @@ operator<<(std::ostream& os, const neighbor_key_impl_t& obj) {
 }
 
 
-
 // Default constructor.
 neighbor_entry_impl_t::neighbor_entry_impl_t() :
       neighbor_key_(), eth_addr_(), entry_type_(NEIGHBOR_ENTRY_TYPE_DYNAMIC) {
@@ -179,7 +176,6 @@ operator<<(std::ostream& os, const neighbor_entry_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 }
 

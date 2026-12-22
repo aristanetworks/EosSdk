@@ -26,7 +26,6 @@ operator<<(std::ostream& os, const nexthop_group_encap_t & enum_val) {
    return os;
 }
 
-
 EOS_SDK_PUBLIC std::ostream&
 operator<<(std::ostream& os, const nexthop_group_gre_key_t & enum_val) {
    if (enum_val==NEXTHOP_GROUP_GRE_KEY_NULL) {
@@ -38,7 +37,6 @@ operator<<(std::ostream& os, const nexthop_group_gre_key_t & enum_val) {
    }
    return os;
 }
-
 
 EOS_SDK_PUBLIC std::ostream&
 operator<<(std::ostream& os, const nexthop_group_counter_type_t & enum_val) {
@@ -55,7 +53,6 @@ operator<<(std::ostream& os, const nexthop_group_counter_type_t & enum_val) {
    }
    return os;
 }
-
 
 mpls_action_t
 nexthop_group_mpls_action_t::action_type() const {
@@ -123,7 +120,6 @@ operator<<(std::ostream& os, const nexthop_group_mpls_action_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
 
-
 uint64_t
 nexthop_group_entry_counter_t::packets() const {
    return pimpl->packets();
@@ -167,7 +163,6 @@ std::ostream&
 operator<<(std::ostream& os, const nexthop_group_entry_counter_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 
 nexthop_group_mpls_action_t
 nexthop_group_entry_t::mpls_action() const {
@@ -261,7 +256,6 @@ std::ostream&
 operator<<(std::ostream& os, const nexthop_group_entry_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 
 std::string
 nexthop_group_t::name() const {
@@ -438,6 +432,18 @@ void
 nexthop_group_t::counter_type_is(nexthop_group_counter_type_t counter_type) {
    pimpl->counter_type_is(counter_type);
 }
+rcf_expression_t
+nexthop_group_t::rcf_expression() const {
+   return pimpl->rcf_expression();
+}
+void
+nexthop_group_t::rcf_expression_is(rcf_expression_t const & rcf_expression) {
+   pimpl->rcf_expression_is(rcf_expression);
+}
+void
+nexthop_group_t::rcf_expression_is(rcf_expression_t && rcf_expression) {
+   pimpl->rcf_expression_is(std::move(rcf_expression));
+}
 bool
 nexthop_group_t::counters_unshared() const {
    return pimpl->counters_unshared();
@@ -475,7 +481,6 @@ operator<<(std::ostream& os, const nexthop_group_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
 
-
 EOS_SDK_PUBLIC std::ostream&
 operator<<(std::ostream& os, const nexthop_group_counter_state_t & enum_val) {
    if (enum_val==NEXTHOP_GROUP_COUNTER_INACTIVE) {
@@ -489,7 +494,6 @@ operator<<(std::ostream& os, const nexthop_group_counter_state_t & enum_val) {
    }
    return os;
 }
-
 
 EOS_SDK_PUBLIC std::ostream&
 operator<<(std::ostream& os, const nexthop_group_programmed_hw_state_t & enum_val) {
@@ -506,7 +510,6 @@ operator<<(std::ostream& os, const nexthop_group_programmed_hw_state_t & enum_va
    }
    return os;
 }
-
 
 nexthop_group_counter_state_t
 nexthop_group_programmed_status_t::counter_state() const {
@@ -547,7 +550,6 @@ std::ostream&
 operator<<(std::ostream& os, const nexthop_group_programmed_status_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 }
 
 #endif // EOS_INLINE_TYPES_NEXTHOP_GROUP_H

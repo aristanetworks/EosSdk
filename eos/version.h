@@ -24,10 +24,10 @@
 
 #include <eos/base.h>
 
-#define EOSSDK_VERSION "2.23.9"
+#define EOSSDK_VERSION "2.23.10"
 #define EOSSDK_MAJOR 2
 #define EOSSDK_MINOR 23
-#define EOSSDK_PATCH 9
+#define EOSSDK_PATCH 10
 
 namespace eos {
 

@@ -115,7 +115,6 @@ operator<<(std::ostream& os, const nexthop_group_tunnel_impl_t& obj) {
    return os;
 }
 
-
 }
 
 #include <eos/inline/types/nexthop_group_tunnel.h>

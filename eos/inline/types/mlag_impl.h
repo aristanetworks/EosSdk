@@ -5,8 +5,6 @@
 #define EOS_INLINE_TYPES_MLAG_IMPL_H
 
 namespace eos {
-
-
 }
 
 #include <eos/inline/types/mlag.h>

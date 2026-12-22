@@ -20,7 +20,6 @@ operator<<(std::ostream& os, const neighbor_entry_type_t & enum_val) {
    return os;
 }
 
-
 std::string
 neighbor_key_t::vrf_name() const {
    return pimpl->vrf_name();
@@ -66,7 +65,6 @@ operator<<(std::ostream& os, const neighbor_key_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
 
-
 neighbor_key_t
 neighbor_entry_t::neighbor_key() const {
    return pimpl->neighbor_key();
@@ -107,7 +105,6 @@ std::ostream&
 operator<<(std::ostream& os, const neighbor_entry_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 }
 
 #endif // EOS_INLINE_TYPES_NEIGHBOR_TABLE_H

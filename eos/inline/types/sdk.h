@@ -19,7 +19,6 @@ operator<<(std::ostream& os, const mgr_mode_type_t & enum_val) {
    }
    return os;
 }
-
 }
 
 #endif // EOS_INLINE_TYPES_SDK_H

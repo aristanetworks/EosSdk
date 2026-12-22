@@ -6,8 +6,6 @@
 
 namespace eos {
 
-
-
 protocol_range_impl_t::protocol_range_impl_t() :
       range_start_(), range_end_() {
 }
@@ -89,7 +87,6 @@ operator<<(std::ostream& os, const protocol_range_impl_t& obj) {
 }
 
 
-
 port_range_impl_t::port_range_impl_t() :
       range_start_(), range_end_() {
 }
@@ -169,7 +166,6 @@ operator<<(std::ostream& os, const port_range_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 
 port_field_impl_t::port_field_impl_t() :
@@ -413,7 +409,6 @@ operator<<(std::ostream& os, const port_field_impl_t& obj) {
 }
 
 
-
 protocol_field_impl_t::protocol_field_impl_t() :
       ports_() {
 }
@@ -510,9 +505,6 @@ operator<<(std::ostream& os, const protocol_field_impl_t& obj) {
 
 
 
-
-
-
 EOS_SDK_PRIVATE void addr_type_check( traffic_policy_rule_type_t filter_type,
                                       ip_addr_mask_t const & value ) {
    std::string const TP_FILTER_TYPE_CONFIG_ERROR_ = \
@@ -534,10 +526,8 @@ EOS_SDK_PRIVATE void addr_type_check( traffic_policy_rule_type_t filter_type,
    
 
 
-
 std::string const TP_PREFIX_FIELDSET_CONFLICT_CONFIG_ERROR_ = \
    "Configure prefixes along with prefix field-set is not allowed";
-
 
 
 
@@ -550,14 +540,12 @@ EOS_SDK_PRIVATE void addr_field_sets_check(
 
 
 
-
 EOS_SDK_PRIVATE void prefixes_check(
    std::set<ip_addr_mask_t> const & prefixes) {
    if(!prefixes.empty()) {
       panic(configuration_error(TP_PREFIX_FIELDSET_CONFLICT_CONFIG_ERROR_));
    }
 }
-
 
 
 tp_rule_filter_impl_t::tp_rule_filter_impl_t() :
@@ -866,7 +854,6 @@ operator<<(std::ostream& os, const tp_rule_filter_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 }
 

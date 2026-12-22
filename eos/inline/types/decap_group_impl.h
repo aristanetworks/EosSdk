@@ -6,8 +6,6 @@
 
 namespace eos {
 
-
-
 // Default constructor, sets NULL protocol type.
 decap_group_impl_t::decap_group_impl_t() :
       group_name_(), destination_addr_(), protocol_type_(PROTOCOL_TYPE_NULL) {
@@ -107,7 +105,6 @@ operator<<(std::ostream& os, const decap_group_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 }
 

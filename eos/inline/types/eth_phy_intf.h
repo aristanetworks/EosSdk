@@ -46,7 +46,6 @@ operator<<(std::ostream& os, const eth_link_speed_t & enum_val) {
    return os;
 }
 
-
 uint64_t
 eth_phy_intf_counters_t::single_collision_frames() const {
    return pimpl->single_collision_frames();
@@ -148,7 +147,6 @@ operator<<(std::ostream& os, const eth_phy_intf_counters_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
 
-
 uint64_t
 eth_phy_intf_bin_counters_t::in_64_octet_frames() const {
    return pimpl->in_64_octet_frames();
@@ -231,7 +229,6 @@ std::ostream&
 operator<<(std::ostream& os, const eth_phy_intf_bin_counters_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 }
 
 #endif // EOS_INLINE_TYPES_ETH_PHY_INTF_H

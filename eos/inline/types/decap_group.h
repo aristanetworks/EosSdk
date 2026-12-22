@@ -18,7 +18,6 @@ operator<<(std::ostream& os, const decap_protocol_type_t & enum_val) {
    return os;
 }
 
-
 std::string
 decap_group_t::group_name() const {
    return pimpl->group_name();
@@ -71,7 +70,6 @@ std::ostream&
 operator<<(std::ostream& os, const decap_group_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 }
 
 #endif // EOS_INLINE_TYPES_DECAP_GROUP_H

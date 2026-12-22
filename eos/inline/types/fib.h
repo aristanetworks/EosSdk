@@ -43,7 +43,6 @@ operator<<(std::ostream& os, const fib_route_key_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
 
-
 EOS_SDK_PUBLIC std::ostream&
 operator<<(std::ostream& os, const fib_route_type_t & enum_val) {
    if (enum_val==ROUTE_TYPE_INVALID) {
@@ -105,7 +104,6 @@ operator<<(std::ostream& os, const fib_route_type_t & enum_val) {
    }
    return os;
 }
-
 
 fib_route_key_t
 fib_route_t::route_key() const {
@@ -176,7 +174,6 @@ operator<<(std::ostream& os, const fib_route_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
 
-
 uint64_t
 fib_fec_key_t::fec_id() const {
    return pimpl->fec_id();
@@ -209,7 +206,6 @@ std::ostream&
 operator<<(std::ostream& os, const fib_fec_key_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 
 ip_addr_t
 fib_via_t::hop() const {
@@ -264,7 +260,6 @@ operator<<(std::ostream& os, const fib_via_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
 
-
 EOS_SDK_PUBLIC std::ostream&
 operator<<(std::ostream& os, const fib_fec_type_t & enum_val) {
    if (enum_val==FEC_TYPE_FORWARD) {
@@ -288,7 +283,6 @@ operator<<(std::ostream& os, const fib_fec_type_t & enum_val) {
    }
    return os;
 }
-
 
 fib_fec_key_t
 fib_fec_t::fec_key() const {
@@ -354,7 +348,6 @@ std::ostream&
 operator<<(std::ostream& os, const fib_fec_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 }
 
 #endif // EOS_INLINE_TYPES_FIB_H

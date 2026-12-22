@@ -24,7 +24,6 @@ operator<<(std::ostream& os, const bfd_session_status_t & enum_val) {
    return os;
 }
 
-
 EOS_SDK_PUBLIC std::ostream&
 operator<<(std::ostream& os, const bfd_session_type_t & enum_val) {
    if (enum_val==BFD_SESSION_TYPE_NULL) {
@@ -50,7 +49,6 @@ operator<<(std::ostream& os, const bfd_session_type_t & enum_val) {
    }
    return os;
 }
-
 
 ip_addr_t
 bfd_session_key_t::ip_addr() const {
@@ -105,7 +103,6 @@ operator<<(std::ostream& os, const bfd_session_key_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
 
-
 uint16_t
 bfd_interval_t::tx() const {
    return pimpl->tx();
@@ -143,7 +140,6 @@ operator<<(std::ostream& os, const bfd_interval_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
 
-
 bfd_session_key_t
 bfd_session_t::peer() const {
    return pimpl->peer();
@@ -180,7 +176,6 @@ std::ostream&
 operator<<(std::ostream& os, const bfd_session_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 
 ip_addr_t
 sbfd_echo_session_key_t::nexthop() const {
@@ -231,7 +226,6 @@ operator<<(std::ostream& os, const sbfd_echo_session_key_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
 
-
 uint16_t
 sbfd_interval_t::tx() const {
    return pimpl->tx();
@@ -264,7 +258,6 @@ std::ostream&
 operator<<(std::ostream& os, const sbfd_interval_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 
 uint32_t
 sbfd_echo_session_rtt_stats_t::last_rtt() const {
@@ -320,7 +313,6 @@ std::ostream&
 operator<<(std::ostream& os, const sbfd_echo_session_rtt_stats_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 }
 
 #endif // EOS_INLINE_TYPES_BFD_H

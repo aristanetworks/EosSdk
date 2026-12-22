@@ -8,15 +8,7 @@ namespace eos {
 
 #ifndef SWIG // BUG109396: SWIG + non parenthesized initializer lists
 
-
-
-
 #endif // BUG109396: SWIG + non parenthesized initializer lists
-
-
-
-
-
 }
 
 #include <eos/inline/types/eth.h>

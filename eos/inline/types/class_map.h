@@ -35,7 +35,6 @@ operator<<(std::ostream& os, const class_map_rule_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
 
-
 class_map_key_t
 class_map_t::key() const {
    return pimpl->key();
@@ -96,7 +95,6 @@ std::ostream&
 operator<<(std::ostream& os, const class_map_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 }
 
 #endif // EOS_INLINE_TYPES_CLASS_MAP_H

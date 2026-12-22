@@ -6,8 +6,6 @@
 
 namespace eos {
 
-
-
 uint32_t
 lldp_tlv_type_t::organization() const {
    return pimpl->organization();
@@ -53,7 +51,6 @@ operator<<(std::ostream& os, const lldp_tlv_type_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
 
-
 EOS_SDK_PUBLIC std::ostream&
 operator<<(std::ostream& os, const lldp_std_tlv_type_bit_t & enum_val) {
    if (enum_val==LLDP_TLV_NONE) {
@@ -83,7 +80,6 @@ operator<<(std::ostream& os, const lldp_std_tlv_type_bit_t & enum_val) {
    }
    return os;
 }
-
 
 void
 lldp_std_tlv_type_t::chassis_id_is(bool enabled) {
@@ -182,7 +178,6 @@ operator<<(std::ostream& os, const lldp_std_tlv_type_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
 
-
 EOS_SDK_PUBLIC std::ostream&
 operator<<(std::ostream& os, const lldp_syscap_bits_t & enum_val) {
    if (enum_val==LLDP_SYSCAP_OTHER) {
@@ -206,7 +201,6 @@ operator<<(std::ostream& os, const lldp_syscap_bits_t & enum_val) {
    }
    return os;
 }
-
 
 bool
 lldp_syscap_t::other() const {
@@ -257,7 +251,6 @@ operator<<(std::ostream& os, const lldp_syscap_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
 
-
 uint32_t
 lldp_management_address_t::address_family() const {
    return pimpl->address_family();
@@ -296,7 +289,6 @@ operator<<(std::ostream& os, const lldp_management_address_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
 
-
 bool
 lldp_lacp_t::capable() const {
    return pimpl->capable();
@@ -334,7 +326,6 @@ operator<<(std::ostream& os, const lldp_lacp_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
 
-
 bool
 lldp_phy_t::autonegSupported() const {
    return pimpl->autonegSupported();
@@ -368,7 +359,6 @@ operator<<(std::ostream& os, const lldp_phy_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
 
-
 EOS_SDK_PUBLIC std::ostream&
 operator<<(std::ostream& os, const lldp_intf_enabled_t & enum_val) {
    if (enum_val==LLDP_INTF_STATUS_NULL) {
@@ -386,7 +376,6 @@ operator<<(std::ostream& os, const lldp_intf_enabled_t & enum_val) {
    }
    return os;
 }
-
 
 EOS_SDK_PUBLIC std::ostream&
 operator<<(std::ostream& os, const lldp_chassis_id_encoding_t & enum_val) {
@@ -413,7 +402,6 @@ operator<<(std::ostream& os, const lldp_chassis_id_encoding_t & enum_val) {
    }
    return os;
 }
-
 
 lldp_chassis_id_encoding_t
 lldp_chassis_id_t::encoding() const {
@@ -456,7 +444,6 @@ operator<<(std::ostream& os, const lldp_chassis_id_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
 
-
 EOS_SDK_PUBLIC std::ostream&
 operator<<(std::ostream& os, const lldp_intf_id_encoding_t & enum_val) {
    if (enum_val==LLDP_INTF_RESERVED) {
@@ -482,7 +469,6 @@ operator<<(std::ostream& os, const lldp_intf_id_encoding_t & enum_val) {
    }
    return os;
 }
-
 
 lldp_intf_id_encoding_t
 lldp_intf_id_t::encoding() const {
@@ -524,7 +510,6 @@ std::ostream&
 operator<<(std::ostream& os, const lldp_intf_id_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 
 lldp_chassis_id_t
 lldp_remote_system_t::chassis() const {
@@ -575,7 +560,6 @@ operator<<(std::ostream& os, const lldp_remote_system_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
 
-
 intf_id_t
 lldp_neighbor_t::intf() const {
    return pimpl->intf();
@@ -624,7 +608,6 @@ std::ostream&
 operator<<(std::ostream& os, const lldp_neighbor_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 }
 
 #endif // EOS_INLINE_TYPES_LLDP_H

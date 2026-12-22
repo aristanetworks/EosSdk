@@ -7,6 +7,7 @@
 #include <eos/bfd.h>
 #include <eos/hash_mix.h>
 #include <eos/panic.h>
+#include <eos/types/rcf_expression.h>
 #include <eos/utility.h>
 #include <forward_list>
 #include <map>
@@ -352,6 +353,16 @@ class EOS_SDK_PUBLIC nexthop_group_impl_t {
    /** Setter for 'counter_type'. */
    void counter_type_is(nexthop_group_counter_type_t counter_type);
 
+   /**
+    * Getter for 'rcf_expression': Unsupported. Do not set this attribute; it is
+    * rejected when set and is never returned.
+    */
+   rcf_expression_t rcf_expression() const;
+   /** Setter for 'rcf_expression'. */
+   void rcf_expression_is(rcf_expression_t const & rcf_expression);
+   /** Moving Setter for 'rcf_expression'. */
+   void rcf_expression_is(rcf_expression_t && rcf_expression);
+
    /** Getter for 'counters_unshared': deprecated in favour of counter_type. */
    bool counters_unshared() const;
    /**
@@ -391,6 +402,7 @@ class EOS_SDK_PUBLIC nexthop_group_impl_t {
    uint16_t version_id_;
    bool per_entry_backups_;
    nexthop_group_counter_type_t counter_type_;
+   rcf_expression_t rcf_expression_;
 };
 
 /** Status for the associated nexthop group. */

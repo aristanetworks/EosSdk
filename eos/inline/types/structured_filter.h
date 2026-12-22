@@ -18,7 +18,6 @@ operator<<(std::ostream& os, const tp_max_values_t & enum_val) {
    return os;
 }
 
-
 uint32_t
 protocol_range_t::range_start() const {
    return pimpl->range_start();
@@ -64,7 +63,6 @@ operator<<(std::ostream& os, const protocol_range_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
 
-
 uint32_t
 port_range_t::range_start() const {
    return pimpl->range_start();
@@ -109,7 +107,6 @@ std::ostream&
 operator<<(std::ostream& os, const port_range_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 
 std::set<port_range_t> const &
 port_field_t::src_ports() const {
@@ -240,7 +237,6 @@ operator<<(std::ostream& os, const port_field_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
 
-
 std::map<uint32_t, port_field_t> const &
 protocol_field_t::ports() const {
    return pimpl->ports();
@@ -294,7 +290,6 @@ operator<<(std::ostream& os, const protocol_field_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
 
-
 EOS_SDK_PUBLIC std::ostream&
 operator<<(std::ostream& os, const traffic_policy_rule_type_t & enum_val) {
    if (enum_val==TRAFFIC_POLICY_RULE_TYPE_NULL) {
@@ -308,15 +303,6 @@ operator<<(std::ostream& os, const traffic_policy_rule_type_t & enum_val) {
    }
    return os;
 }
-
-
-
-
-
-
-
-
-
 
 std::set<ip_addr_mask_t> const &
 tp_rule_filter_t::src_addrs() const {
@@ -443,7 +429,6 @@ std::ostream&
 operator<<(std::ostream& os, const tp_rule_filter_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 }
 
 #endif // EOS_INLINE_TYPES_STRUCTURED_FILTER_H

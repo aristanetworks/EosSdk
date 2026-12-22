@@ -22,7 +22,6 @@ operator<<(std::ostream& os, const ip_route_action_t & enum_val) {
    return os;
 }
 
-
 ip_prefix_t
 ip_route_key_t::prefix() const {
    return pimpl->prefix();
@@ -71,7 +70,6 @@ std::ostream&
 operator<<(std::ostream& os, const ip_route_key_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 
 ip_route_key_t
 ip_route_t::key() const {
@@ -141,7 +139,6 @@ std::ostream&
 operator<<(std::ostream& os, const ip_route_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 
 ip_route_key_t
 ip_route_via_t::route_key() const {
@@ -287,7 +284,6 @@ std::ostream&
 operator<<(std::ostream& os, const ip_route_via_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 }
 
 #endif // EOS_INLINE_TYPES_IP_ROUTE_H

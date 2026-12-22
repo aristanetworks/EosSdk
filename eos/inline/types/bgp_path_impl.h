@@ -6,10 +6,6 @@
 
 namespace eos {
 
-
-
-
-
 bgp_path_attr_fields_impl_t::bgp_path_attr_fields_impl_t() :
       next_hop_(), community_list_() {
 }
@@ -79,7 +75,6 @@ operator<<(std::ostream& os, const bgp_path_attr_fields_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 
 bgp_path_options_impl_t::bgp_path_options_impl_t() :
@@ -158,7 +153,6 @@ operator<<(std::ostream& os, const bgp_path_options_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 
 bgp_path_attr_impl_t::bgp_path_attr_impl_t() :
@@ -312,7 +306,6 @@ operator<<(std::ostream& os, const bgp_path_attr_impl_t& obj) {
 }
 
 
-
 bgp_path_key_impl_t::bgp_path_key_impl_t() :
       prefix_(), peer_addr_(), vrf_name_() {
 }
@@ -424,7 +417,6 @@ operator<<(std::ostream& os, const bgp_path_key_impl_t& obj) {
 }
 
 
-
 bgp_path_impl_t::bgp_path_impl_t() :
       path_key_(), path_attr_() {
 }
@@ -502,7 +494,6 @@ operator<<(std::ostream& os, const bgp_path_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 }
 

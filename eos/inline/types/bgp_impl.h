@@ -95,9 +95,6 @@ operator<<(std::ostream& os, const bgp_peer_key_impl_t& obj) {
    return os;
 }
 
-
-
-
 }
 
 #include <eos/inline/types/bgp.h>

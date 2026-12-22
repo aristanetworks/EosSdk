@@ -18,7 +18,6 @@ operator<<(std::ostream& os, const policy_match_condition_t & enum_val) {
    return os;
 }
 
-
 EOS_SDK_PUBLIC std::ostream&
 operator<<(std::ostream& os, const policy_feature_t & enum_val) {
    if (enum_val==POLICY_FEATURE_NULL) {
@@ -36,7 +35,6 @@ operator<<(std::ostream& os, const policy_feature_t & enum_val) {
    }
    return os;
 }
-
 
 EOS_SDK_PUBLIC std::ostream&
 operator<<(std::ostream& os, const policy_action_type_t & enum_val) {
@@ -59,7 +57,6 @@ operator<<(std::ostream& os, const policy_action_type_t & enum_val) {
    }
    return os;
 }
-
 
 EOS_SDK_PUBLIC std::ostream&
 operator<<(std::ostream& os, const traffic_policy_action_type_t & enum_val) {
@@ -97,7 +94,6 @@ operator<<(std::ostream& os, const traffic_policy_action_type_t & enum_val) {
    return os;
 }
 
-
 EOS_SDK_PUBLIC std::ostream&
 operator<<(std::ostream& os, const traffic_policy_direction_t & enum_val) {
    if (enum_val==TRAFFIC_POLICY_DIRECTION_NULL) {
@@ -109,7 +105,6 @@ operator<<(std::ostream& os, const traffic_policy_direction_t & enum_val) {
    }
    return os;
 }
-
 
 EOS_SDK_PUBLIC std::ostream&
 operator<<(std::ostream& os, const policy_map_rule_type_t & enum_val) {
@@ -124,7 +119,6 @@ operator<<(std::ostream& os, const policy_map_rule_type_t & enum_val) {
    }
    return os;
 }
-
 
 std::string
 policy_map_key_t::name() const {
@@ -175,7 +169,6 @@ operator<<(std::ostream& os, const policy_map_key_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
 
-
 EOS_SDK_PUBLIC std::ostream&
 operator<<(std::ostream& os, const police_rate_unit_t & enum_val) {
    if (enum_val==BPS) {
@@ -192,7 +185,6 @@ operator<<(std::ostream& os, const police_rate_unit_t & enum_val) {
    return os;
 }
 
-
 EOS_SDK_PUBLIC std::ostream&
 operator<<(std::ostream& os, const police_burst_unit_t & enum_val) {
    if (enum_val==BYTES) {
@@ -206,7 +198,6 @@ operator<<(std::ostream& os, const police_burst_unit_t & enum_val) {
    }
    return os;
 }
-
 
 
 policy_map_action_t::~policy_map_action_t() {
@@ -312,7 +303,6 @@ std::ostream&
 operator<<(std::ostream& os, const policy_map_action_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 
 
 traffic_policy_action_t::~traffic_policy_action_t() {
@@ -534,7 +524,6 @@ operator<<(std::ostream& os, const traffic_policy_action_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
 
-
 class_map_key_t
 policy_map_rule_t::class_map_key() const {
    return pimpl->class_map_key();
@@ -626,7 +615,6 @@ operator<<(std::ostream& os, const policy_map_rule_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
 
-
 policy_map_key_t
 policy_map_t::key() const {
    return pimpl->key();
@@ -691,7 +679,6 @@ std::ostream&
 operator<<(std::ostream& os, const policy_map_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 
 std::string
 traffic_policy_rule_t::match_rule_name() const {
@@ -766,7 +753,6 @@ std::ostream&
 operator<<(std::ostream& os, const traffic_policy_rule_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 
 std::string
 traffic_policy_t::key() const {
@@ -844,7 +830,6 @@ operator<<(std::ostream& os, const traffic_policy_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
 
-
 uint64_t
 traffic_policy_counter_data_t::pktHits() const {
    return pimpl->pktHits();
@@ -892,7 +877,6 @@ std::ostream&
 operator<<(std::ostream& os, const traffic_policy_counter_data_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 
 std::string
 traffic_policy_counter_t::key() const {
@@ -1011,7 +995,6 @@ operator<<(std::ostream& os, const traffic_policy_counter_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
 
-
 unsupported_policy_feature_error::unsupported_policy_feature_error(
          policy_feature_t policy_feature) noexcept :
       unsupported_error(std::string("Unsupported policy feature")),
@@ -1062,7 +1045,6 @@ operator<<(std::ostream& os, const unsupported_policy_feature_error& obj) {
 }
 
 
-
 EOS_SDK_PUBLIC std::ostream&
 operator<<(std::ostream& os, const policy_map_status_t & enum_val) {
    if (enum_val==POLICY_STATUS_NOT_FOUND) {
@@ -1078,7 +1060,6 @@ operator<<(std::ostream& os, const policy_map_status_t & enum_val) {
    }
    return os;
 }
-
 
 intf_id_t
 policy_map_hw_status_key_t::intf_id() const {
@@ -1127,7 +1108,6 @@ std::ostream&
 operator<<(std::ostream& os, const policy_map_hw_status_key_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 
 std::map<policy_map_hw_status_key_t, policy_map_status_t> const &
 policy_map_hw_statuses_t::intf_statuses() const {
@@ -1199,7 +1179,6 @@ std::ostream&
 operator<<(std::ostream& os, const policy_map_hw_statuses_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 }
 
 #endif // EOS_INLINE_TYPES_POLICY_MAP_H

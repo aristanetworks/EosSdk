@@ -42,7 +42,6 @@ std::ostream&
 operator<<(std::ostream& os, const mpls_vrf_label_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 }
 
 #endif // EOS_INLINE_TYPES_MPLS_VRF_LABEL_H

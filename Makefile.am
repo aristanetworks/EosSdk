@@ -102,6 +102,7 @@ libeos_la_SOURCES += neighbor_table_gen.cpp
 libeos_la_SOURCES += nexthop_group_tunnel_gen.cpp
 libeos_la_SOURCES += nexthop_group_gen.cpp
 libeos_la_SOURCES += policy_map_gen.cpp
+libeos_la_SOURCES += rcf_expression_gen.cpp
 libeos_la_SOURCES += route_map_gen.cpp
 libeos_la_SOURCES += structured_filter_gen.cpp
 libeos_la_SOURCES += subintf_gen.cpp

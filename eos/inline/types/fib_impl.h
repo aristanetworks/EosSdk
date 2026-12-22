@@ -68,9 +68,6 @@ operator<<(std::ostream& os, const fib_route_key_impl_t& obj) {
 }
 
 
-
-
-
 // Default constructor.
 fib_route_impl_t::fib_route_impl_t() :
       route_key_(), preference_(1), metric_(0), route_type_(), fec_id_(0) {
@@ -185,7 +182,6 @@ operator<<(std::ostream& os, const fib_route_impl_t& obj) {
 }
 
 
-
 // Default constructor.
 fib_fec_key_impl_t::fib_fec_key_impl_t() :
       fec_id_(0) {
@@ -241,7 +237,6 @@ operator<<(std::ostream& os, const fib_fec_key_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 
 // Default constructor.
@@ -330,9 +325,6 @@ operator<<(std::ostream& os, const fib_via_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
-
-
 
 
 // Default constructor.
@@ -450,7 +442,6 @@ operator<<(std::ostream& os, const fib_fec_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 }
 

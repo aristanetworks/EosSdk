@@ -18,7 +18,6 @@ operator<<(std::ostream& os, const bgp_afi_safi_t & enum_val) {
    return os;
 }
 
-
 EOS_SDK_PUBLIC std::ostream&
 operator<<(std::ostream& os, const bgp_receive_route_stage_t & enum_val) {
    if (enum_val==BGP_PATH_PRE_POLICY) {
@@ -30,7 +29,6 @@ operator<<(std::ostream& os, const bgp_receive_route_stage_t & enum_val) {
    }
    return os;
 }
-
 
 bool
 bgp_path_attr_fields_t::next_hop() const {
@@ -72,7 +70,6 @@ std::ostream&
 operator<<(std::ostream& os, const bgp_path_attr_fields_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 
 bgp_receive_route_stage_t
 bgp_path_options_t::receive_route_stage() const {
@@ -121,7 +118,6 @@ std::ostream&
 operator<<(std::ostream& os, const bgp_path_options_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 
 ip_addr_t
 bgp_path_attr_t::next_hop() const {
@@ -209,7 +205,6 @@ operator<<(std::ostream& os, const bgp_path_attr_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
 
-
 ip_prefix_t
 bgp_path_key_t::prefix() const {
    return pimpl->prefix();
@@ -275,7 +270,6 @@ operator<<(std::ostream& os, const bgp_path_key_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
 
-
 bgp_path_key_t
 bgp_path_t::path_key() const {
    return pimpl->path_key();
@@ -324,7 +318,6 @@ std::ostream&
 operator<<(std::ostream& os, const bgp_path_t& obj) {
    return operator<<(os, *obj.pimpl);
 }
-
 }
 
 #endif // EOS_INLINE_TYPES_BGP_PATH_H

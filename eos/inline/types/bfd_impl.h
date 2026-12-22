@@ -6,10 +6,6 @@
 
 namespace eos {
 
-
-
-
-
 // Default constructor.
 bfd_session_key_impl_t::bfd_session_key_impl_t() :
       ip_addr_(), vrf_(), type_(), intf_(),
@@ -154,7 +150,6 @@ operator<<(std::ostream& os, const bfd_session_key_impl_t& obj) {
 }
 
 
-
 // Default constructor.
 bfd_interval_impl_t::bfd_interval_impl_t() :
       tx_(300), rx_(300), mult_(3) {
@@ -222,7 +217,6 @@ operator<<(std::ostream& os, const bfd_interval_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 
 // Default constructor.
@@ -294,7 +288,6 @@ operator<<(std::ostream& os, const bfd_session_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 
 // Default constructor.
@@ -425,7 +418,6 @@ operator<<(std::ostream& os, const sbfd_echo_session_key_impl_t& obj) {
 }
 
 
-
 // Default constructor.
 sbfd_interval_impl_t::sbfd_interval_impl_t() :
       tx_(300), mult_(3) {
@@ -484,7 +476,6 @@ operator<<(std::ostream& os, const sbfd_interval_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 
 sbfd_echo_session_rtt_stats_impl_t::sbfd_echo_session_rtt_stats_impl_t(
@@ -587,7 +578,6 @@ operator<<(std::ostream& os, const sbfd_echo_session_rtt_stats_impl_t& obj) {
    os << obj.to_string();
    return os;
 }
-
 
 }
 

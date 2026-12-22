@@ -5,10 +5,6 @@
 #define EOS_INLINE_TYPES_ARESOLVE_IMPL_H
 
 namespace eos {
-
-
-
-
 }
 
 #include <eos/inline/types/aresolve.h>
