@@ -38,6 +38,8 @@ class EOS_SDK_PUBLIC macsec_key_impl_t {
    /** Setter for 'encoded'. */
    void encoded_is(bool encoded);
 
+   /** Returns a string representation of the current object's values. */
+   std::string to_string() const;
    bool operator==(macsec_key_impl_t const & other) const;
    bool operator!=(macsec_key_impl_t const & other) const;
    bool operator<(macsec_key_impl_t const & other) const;
@@ -45,8 +47,6 @@ class EOS_SDK_PUBLIC macsec_key_impl_t {
    uint32_t hash() const;
    /** The hash mix function for type macsec_key_t. */
    void mix_me(hash_mix & h) const;
-   /** Returns a string representation of the current object's values. */
-   std::string to_string() const;
    /**
     * A utility stream operator that adds a string representation of macsec_key_t
     * to the ostream.

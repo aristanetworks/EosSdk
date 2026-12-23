@@ -581,21 +581,26 @@ lldp_chassis_id_impl_t::repr() const {
       }
    }
    /* not a known encoding: just dump as hex */
-   int l = sprintf(buf, "%d:", encoding_);
+   size_t l = sprintf(buf, "%d:", encoding_);
+   std::string dump{buf, l};
+
+   if (value_.empty()) {
+      return dump;
+   }
    /* well, unless it is all ascii */
    uint32_t i;
-   for (i = 0; i < value_.length(); i++) {
-      if (!isalnum(int(value_[i]))) break;
-   }
+   for (i = 0; i < value_.length() && isalnum(int(value_[i])); ++i) {}
    if (i == value_.length()) {
-      snprintf(&buf[l], sizeof(buf)-l, "%s", value_.c_str());
-      return std::string(buf);
+      return dump + value_;
    }
-   for (i = 0; i < value_.length(); i++) {
-      if (i) l += snprintf(&buf[l], sizeof(buf)-l, ".");
-      l += snprintf(&buf[l], sizeof(buf)-l, "%02x", (uint8_t)value_[i]);
+   dump.reserve(dump.size() + 3 * value_.length());
+   l = snprintf(buf, sizeof(buf), "%02x", (uint8_t)value_[0]);
+   dump += std::string_view(buf, l);
+   for (i = 1; i < value_.length(); ++i) {
+      l = snprintf(buf, sizeof(buf), ".%02x", (uint8_t)value_[i]);
+      dump += std::string_view(buf, l);
    }
-   return std::string(buf);
+   return dump;
 
 }
 

@@ -35,7 +35,7 @@
 #-----------------------------------------------------------------------------------
 
 FROM almalinux:9
-ARG version=2.23.10
+ARG version=2.23.11
 
 # Set eossdk version as label and environ variable.
 LABEL version=$version

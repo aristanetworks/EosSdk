@@ -11,6 +11,7 @@
 #include <memory>
 #include <netinet/ether.h>
 #include <sstream>
+#include <string_view>
 
 namespace eos {
 

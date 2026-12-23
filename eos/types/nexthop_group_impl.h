@@ -354,8 +354,9 @@ class EOS_SDK_PUBLIC nexthop_group_impl_t {
    void counter_type_is(nexthop_group_counter_type_t counter_type);
 
    /**
-    * Getter for 'rcf_expression': Unsupported. Do not set this attribute; it is
-    * rejected when set and is never returned.
+    * Getter for 'rcf_expression': Optional Routing control function (RCF)
+    * expression for this nexthop group. An empty rcf_expression_t means no
+    * expression is set.
     */
    rcf_expression_t rcf_expression() const;
    /** Setter for 'rcf_expression'. */

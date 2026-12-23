@@ -40,6 +40,17 @@ macsec_key_impl_t::encoded_is(bool encoded) {
    encoded_ = encoded;
 }
 
+std::string
+macsec_key_impl_t::to_string() const {
+   std::ostringstream ss;
+   ss << "macsec_key_t(";
+   ss << "cak='<removed>'";
+   ss << ", ckn='" << ckn_ << '\'';
+   ss << ", encoded=" << encoded_;
+   ss << ")";
+   return ss.str();
+}
+
 bool
 macsec_key_impl_t::operator==(macsec_key_impl_t const & other) const {
    return cak_ == other.cak_ &&
@@ -76,17 +87,6 @@ macsec_key_impl_t::mix_me(hash_mix & h) const {
    h.mix(cak_); // std::string
    h.mix(ckn_); // std::string
    h.mix(encoded_); // bool
-}
-
-std::string
-macsec_key_impl_t::to_string() const {
-   std::ostringstream ss;
-   ss << "macsec_key_t(";
-   ss << "cak='" << cak_ << "'";
-   ss << ", ckn='" << ckn_ << "'";
-   ss << ", encoded=" << encoded_;
-   ss << ")";
-   return ss.str();
 }
 
 std::ostream&

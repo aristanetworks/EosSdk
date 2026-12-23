@@ -114,6 +114,10 @@ void
 macsec_key_t::encoded_is(bool encoded) {
    pimpl->encoded_is(encoded);
 }
+std::string
+macsec_key_t::to_string() const {
+   return pimpl->to_string();
+}
 bool
 macsec_key_t::operator==(macsec_key_t const & other) const {
    return pimpl->operator==(*other.pimpl);
@@ -133,10 +137,6 @@ macsec_key_t::hash() const {
 void
 macsec_key_t::mix_me(hash_mix & h) const {
    pimpl->mix_me(h);
-}
-std::string
-macsec_key_t::to_string() const {
-   return pimpl->to_string();
 }
 std::ostream&
 operator<<(std::ostream& os, const macsec_key_t& obj) {

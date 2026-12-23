@@ -11,6 +11,7 @@
 #include <memory>
 #include <netinet/ether.h>
 #include <sstream>
+#include <string_view>
 
 #ifdef SWIG
 %ignore eos::lldp_tlv_type_t(eos::lldp_tlv_type_t &&) noexcept;
